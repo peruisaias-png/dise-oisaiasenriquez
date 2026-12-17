@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratorio de ideas: plataforma académica interactiva.">
+  <title>Laboratorio de ideas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="marca"><span class="marca-icono">✳</span><span id="nombreMarca">Laboratorio de ideas</span></div>
+    <nav><a href="#inicio">Inicio</a><a href="#practica">Mi práctica</a><a href="#progreso">Progreso</a></nav>
+  </header>
+
+  <main class="contenedor">
+    <section class="bienvenida panel" id="inicio">
+      <p class="etiqueta">PLATAFORMA DE APRENDIZAJE</p>
+      <h1>Convierte una inquietud en un proyecto.</h1>
+      <p class="bajada">Un espacio para explorar problemas, organizar ideas y construir propuestas.</p>
+      <div class="aviso"><strong>Antes de comenzar:</strong> completa la actividad en una sesión. No escribas contraseñas ni información privada. Este prototipo guarda el avance en este navegador.</div>
+      <div class="form-grid">
+        <label>Código de estudiante<input id="codigo" placeholder="Ej. D001"></label>
+        <label>Curso<input id="curso" placeholder="Ej. Diseño digital"></label>
+        <label>Apellidos<input id="apellidos" placeholder="Tus apellidos"></label>
+        <label>Nombres<input id="nombres" placeholder="Tus nombres"></label>
+      </div>
+      <button id="btnIngresar" class="boton primario">Ingresar a mi práctica</button>
+      <p id="saludo" class="mensaje" aria-live="polite"></p>
+    </section>
+
+    <section id="practica" class="panel seccion">
+      <div class="encabezado-seccion">
+        <div><p class="etiqueta">ESPACIO DE TRABAJO</p><h2>Plantea tu problema de diseño</h2></div>
+        <span class="chip" id="estado">Sin iniciar</span>
+      </div>
+      <div class="columnas">
+        <section class="zona-chat">
+          <h3>Conversación con el mentor</h3>
+          <p class="ayuda">Responde las preguntas para precisar tu idea. El mentor de esta versión es una simulación guiada, no una IA conectada.</p>
+          <div id="chat" class="chat" aria-live="polite">
+            <div class="burbuja mentor">¡Hola! Comencemos. ¿Qué situación, necesidad o dificultad te gustaría mejorar mediante el diseño?</div>
+          </div>
+          <label for="respuesta">Tu respuesta</label>
+          <textarea id="respuesta" rows="3" placeholder="Escribe aquí tu respuesta..."></textarea>
+          <div class="acciones">
+            <button id="btnPista" class="boton secundario">No entiendo: dame una pista</button>
+            <button id="btnEnviar" class="boton primario">Enviar respuesta</button>
+          </div>
+          <button id="btnPendiente" class="enlace-boton">Dejar pendiente</button>
+        </section>
+
+        <aside class="panel-lateral">
+          <h3>Tu caso</h3>
+          <p id="resumenCaso" class="resumen">Todavía no has registrado respuestas.</p>
+          <button id="btnPlantilla" class="boton ancho secundario">Insertar plantilla</button>
+          <div id="progreso" class="progreso-box">
+            <h3>Progreso</h3>
+            <div class="barra"><span id="barraProgreso"></span></div>
+            <p id="textoProgreso">0 de 5 etapas completadas</p>
+            <h4>Criterios de logro</h4>
+            <ul id="criterios">
+              <li>Identifica una situación.</li><li>Describe a quién afecta.</li>
+              <li>Explica por qué importa.</li><li>Formula una pregunta de diseño.</li>
+              <li>Propone un primer enfoque.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+      <div class="pie-practica">
+        <button id="btnRevisar" class="boton secundario">Revisar mi ficha</button>
+        <button id="btnDescargar" class="boton primario">Descargar mi ficha</button>
+        <button id="btnReiniciar" class="boton peligro">Nueva práctica</button>
+      </div>
+      <section id="revision" class="revision oculto">
+        <h3>Revisión de tu ficha</h3>
+        <div id="contenidoFicha"></div>
+        <p class="ayuda">Revisa la información antes de imprimir o guardar como PDF.</p>
+      </section>
+    </section>
+  </main>
+  <footer>Proyecto académico editable · HTML, CSS, JavaScript y GitHub Pages</footer>
+  <script src="script.js"></script>
+</body>
+</html>
